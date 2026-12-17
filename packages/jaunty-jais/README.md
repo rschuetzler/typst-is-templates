@@ -17,13 +17,13 @@ Information Systems. Check the current guidelines before you submit.
 Start a project from the template:
 
 ```sh
-typst init @preview/jaunty-jais:0.2.0
+typst init @preview/jaunty-jais:0.2.1
 ```
 
 Or set up a document yourself:
 
 ```typst no-run
-#import "@preview/jaunty-jais:0.2.0": jais, appendix, anon, acknowledgments, note
+#import "@preview/jaunty-jais:0.2.1": jais, appendix, anon, acknowledgments, note
 
 #show: jais.with(
   title: [Your Manuscript Title],
@@ -117,6 +117,11 @@ the label, e.g. `let check = note.with(tag: [AUTHOR CHECK])`.
 
 - **Headings** are numbered 1, 1.1, 1.1.1 and bold. JAIS allows at most three
   levels and wants the main words capitalized. Type the capitalization yourself.
+  As in the JAIS style guide, they are 14, 12 and 11 pt by level, with the
+  text starting 0.3, 0.4 and 0.5 in from the margin. The title, headings and
+  captions are dark blue (#1F497D).
+- **The title** is 18 pt bold, centered and single-spaced, like the style
+  guide's own. Capitalize its main words.
 - **Tables** get a caption above the table, 1/4 pt borders between cells and a
   bold header row (mark the first row with `table.header`). Table text is
   10 pt and single-spaced, with the first column left-aligned and the rest
@@ -126,7 +131,8 @@ the label, e.g. `let check = note.with(tag: [AUTHOR CHECK])`.
 - **Figures** get a caption below. Keep figures and tables portrait-width.
   JAIS can't take landscape pages in the body, so put a wide table in an
   appendix on a landscape page: `#page(flipped: true)[#figure(...)]`.
-- **Footnotes** use `#footnote[...]`. JAIS doesn't use endnotes.
+- **Footnotes** use `#footnote[...]`. JAIS doesn't use endnotes. Footnote
+  text starts at the margin, one space after the number.
 - **Long quotations** (more than 40 words) written with
   `#quote(block: true, attribution: [@key[p. 10]])[...]` are indented and
   italicized. The citation follows the quotation's closing period and isn't
@@ -142,16 +148,22 @@ unmodified file from the
 [CSL styles repository](https://github.com/citation-style-language/styles))
 is applied automatically, so call `#bibliography(...)` without a `style:`
 argument. Use `#cite(<key>, form: "prose")` for narrative citations such as
-"Creswell & Creswell (2017)".
+"Creswell and Creswell (2017)": as JAIS asks, narrative citations join authors
+with "and" and parenthetical ones with "&".
 
 JAIS departs from APA in a few ways. It doesn't routinely use DOIs, so the
 template leaves them out of the reference list (set `dois: true` to print
 them). It needs no page numbers for conference proceedings, and no dates or
 locations for conference presentations. Page ranges use hyphens.
 
-The template also corrects two quirks of Typst's citation engine: a title
-ending in "?" or "!" no longer gets an extra period, and entries with only a
-year no longer print "(2024,)".
+The template also corrects three quirks of Typst's citation engine: a title
+ending in "?" or "!" no longer gets an extra period, entries with only a year
+no longer print "(2024,)", and narrative citations no longer print "&".
+
+Typst prints titles as your `.bib` file has them. APA and JAIS want sentence
+case for article, book and conference paper titles ("Research design:
+Qualitative, quantitative, and mixed methods approaches") and title case for
+journal and proceedings names, so fix the case in the `.bib` file.
 
 One quirk it can't correct: an `@incollection` entry (what Zotero exports for
 a chapter in an edited book) prints the book title twice

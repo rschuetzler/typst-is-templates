@@ -5,7 +5,10 @@
 // (https://aisel.aisnet.org/jais/authorinfo.html) and the JAIS Style Guide
 // (https://aisel.aisnet.org/jais/style_for_authors.pdf, March 2021):
 //   - Times New Roman 12 pt, double-spaced
-//   - numbered headings ("1", "1.1", "1.1.1"), at most three levels
+//   - numbered headings ("1", "1.1", "1.1.1"), at most three levels, 14/12/11
+//     pt as in the style guide
+//   - title 18 pt bold, centered and single-spaced, as in the style guide
+//   - title, headings and captions in the style guide's dark blue
 //   - tables: caption above, 1/4 pt borders between cells, bold header row
 //   - figures: caption below
 //   - footnotes (no endnotes), left-justified, no space between them
@@ -23,6 +26,10 @@
 #let _fonts = "Times New Roman"
 
 // Double spacing. Calibrated against Word/LaTeX double-spaced 12pt output.
+// The dark blue of the style guide's title, headings and captions (Word's
+// "Text 2" theme color).
+#let _blue = rgb("#1f497d")
+
 #let _double = 1.85em
 #let _single = 0.65em
 
@@ -120,17 +127,24 @@
   // JAIS uses no en dashes (Style Guide §5.4): ranges take a hyphen.
   show "–": "-"
 
-  // Headings: numbered 1 / 1.1 / 1.1.1, bold, 12pt, left-aligned.
+  // Headings: numbered 1 / 1.1 / 1.1.1, bold, blue, left-aligned and
+  // single-spaced. As in the style guide, levels 1-3 are 14, 12 and 11 pt,
+  // and their text starts 0.3, 0.4 and 0.5 in from the margin, with a
+  // wrapped line aligned under the text.
   set heading(numbering: "1.1")
-  show heading: set text(size: 12pt, weight: "bold")
+  show heading: set text(size: 11pt, weight: "bold", fill: _blue)
+  show heading.where(level: 1): set text(size: 14pt)
+  show heading.where(level: 2): set text(size: 12pt)
   show heading: set block(above: _double, below: _double)
+  show heading: set par(leading: _single, justify: false, first-line-indent: 0pt)
   show heading: it => {
     if it.numbering == none { return it }
-    block({
-      counter(heading).display(it.numbering)
-      h(0.75em)
-      it.body
-    })
+    let indent = (0.3in, 0.4in, 0.5in).at(calc.min(it.level, 3) - 1)
+    block(grid(
+      columns: (indent, 1fr),
+      counter(heading).display(it.numbering),
+      it.body,
+    ))
   }
 
   // References: APA 7th edition, single-spaced within entries.
@@ -148,8 +162,23 @@
     it
   }
 
-  // Footnotes: single-spaced, left-justified, no space between them.
+  // Narrative citations join authors with "and", parenthetical ones with
+  // "&" (Style Guide §6.1). The APA style prints "&" in both.
+  show cite: it => {
+    if it.form in ("prose", "author") { show " & ": " and "; it } else { it }
+  }
+
+  // Footnotes: single-spaced, left-justified from the margin, one space
+  // after the number, no space between them (Style Guide §5.5).
+  set footnote.entry(indent: 0pt, gap: _single)
   show footnote.entry: set par(leading: _single, spacing: _single, justify: false, first-line-indent: 0pt)
+  show footnote.entry: it => {
+    let loc = it.note.location()
+    let n = numbering(it.note.numbering, ..counter(footnote).at(loc))
+    link(loc, super(n))
+    [ ]
+    it.note.body
+  }
 
   // Long (block) quotations are indented and italic. The citation follows
   // the closing period and is not italicized (Style Guide §3.2).
@@ -162,12 +191,12 @@
     }))
   }
 
-  // Figures and tables: single-spaced, bold "Table 1." labels, centered
-  // captions. Table captions go above the table, figure captions below.
+  // Figures and tables: single-spaced, centered captions in bold blue
+  // ("Table 1. Title"). Table captions go above the table, figure captions below.
   show figure: set block(above: _double, below: _double)
   show figure: set par(leading: _single, spacing: _single, first-line-indent: 0pt, justify: false)
   set figure.caption(separator: [. ])
-  show figure.caption: it => context [
+  show figure.caption: it => context text(fill: _blue)[
     *#it.supplement #it.counter.display(it.numbering)#it.separator#it.body*
   ]
   show figure.where(kind: table): set figure.caption(position: top)
@@ -184,15 +213,19 @@
   show table: set par(leading: _single, spacing: _single, justify: false, first-line-indent: 0pt)
   show table.cell.where(y: 0): strong
 
-  // Front matter.
-  align(center, text(weight: "bold", title))
+  // Front matter. The title is set as in the style guide: 18 pt bold blue,
+  // centered, single-spaced.
+  block(width: 100%, below: _double, {
+    set par(justify: false, leading: _single, first-line-indent: 0pt)
+    align(center, text(size: 18pt, weight: "bold", fill: _blue, title))
+  })
 
   if not anonymous and authors.len() > 0 {
     _author-block(authors)
   }
 
   if abstract != none {
-    align(center, text(weight: "bold")[Abstract])
+    align(center, text(weight: "bold", fill: _blue)[Abstract])
     block(width: 100%, {
       set par(first-line-indent: 0pt)
       abstract

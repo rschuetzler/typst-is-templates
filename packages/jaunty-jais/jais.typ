@@ -153,8 +153,23 @@
     it
   }
 
-  // Footnotes: single-spaced, left-justified, no space between them.
+  // Narrative citations join authors with "and", parenthetical ones with
+  // "&" (Style Guide §6.1). The APA style prints "&" in both.
+  show cite: it => {
+    if it.form in ("prose", "author") { show " & ": " and "; it } else { it }
+  }
+
+  // Footnotes: single-spaced, left-justified from the margin, one space
+  // after the number, no space between them (Style Guide §5.5).
+  set footnote.entry(indent: 0pt, gap: _single)
   show footnote.entry: set par(leading: _single, spacing: _single, justify: false, first-line-indent: 0pt)
+  show footnote.entry: it => {
+    let loc = it.note.location()
+    let n = numbering(it.note.numbering, ..counter(footnote).at(loc))
+    link(loc, super(n))
+    [ ]
+    it.note.body
+  }
 
   // Long (block) quotations are indented and italic. The citation follows
   // the closing period and is not italicized (Style Guide §3.2).

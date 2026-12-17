@@ -128,7 +128,8 @@ the label, e.g. `let check = note.with(tag: [AUTHOR CHECK])`.
 - **Figures** get a caption below. Keep figures and tables portrait-width.
   JAIS can't take landscape pages in the body, so put a wide table in an
   appendix on a landscape page: `#page(flipped: true)[#figure(...)]`.
-- **Footnotes** use `#footnote[...]`. JAIS doesn't use endnotes.
+- **Footnotes** use `#footnote[...]`. JAIS doesn't use endnotes. Footnote
+  text starts at the margin, one space after the number.
 - **Long quotations** (more than 40 words) written with
   `#quote(block: true, attribution: [@key[p. 10]])[...]` are indented and
   italicized. The citation follows the quotation's closing period and isn't
@@ -144,16 +145,22 @@ unmodified file from the
 [CSL styles repository](https://github.com/citation-style-language/styles))
 is applied automatically, so call `#bibliography(...)` without a `style:`
 argument. Use `#cite(<key>, form: "prose")` for narrative citations such as
-"Creswell & Creswell (2017)".
+"Creswell and Creswell (2017)": as JAIS asks, narrative citations join authors
+with "and" and parenthetical ones with "&".
 
 JAIS departs from APA in a few ways. It doesn't routinely use DOIs, so the
 template leaves them out of the reference list (set `dois: true` to print
 them). It needs no page numbers for conference proceedings, and no dates or
 locations for conference presentations. Page ranges use hyphens.
 
-The template also corrects two quirks of Typst's citation engine: a title
-ending in "?" or "!" no longer gets an extra period, and entries with only a
-year no longer print "(2024,)".
+The template also corrects three quirks of Typst's citation engine: a title
+ending in "?" or "!" no longer gets an extra period, entries with only a year
+no longer print "(2024,)", and narrative citations no longer print "&".
+
+Typst prints titles as your `.bib` file has them. APA and JAIS want sentence
+case for article, book and conference paper titles ("Research design:
+Qualitative, quantitative, and mixed methods approaches") and title case for
+journal and proceedings names, so fix the case in the `.bib` file.
 
 One quirk it can't correct: an `@incollection` entry (what Zotero exports for
 a chapter in an edited book) prints the book title twice

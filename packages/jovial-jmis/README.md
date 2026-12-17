@@ -29,7 +29,7 @@ This creates two files:
 
 Compile each one to its own PDF. The manuscript looks like this:
 
-```typst
+```typst no-run
 #import "@preview/jovial-jmis:0.1.0": jmis
 
 #show: jmis.with(

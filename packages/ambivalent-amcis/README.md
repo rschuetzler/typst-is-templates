@@ -10,7 +10,7 @@ You can use this template with the Typst web app by clicking "Start from templat
 
 For local usage, you can use the typst CLI by invoking the following command:
 
-```
+```sh
 typst init @preview/ambivalent-amcis
 ```
 
@@ -20,7 +20,7 @@ Typst does not allow the embedding of fonts within a template. The AMCIS templat
 ## Configuration
 The preamble or header of your document should be written in the following way, with your own input variables. Importantly, you can set `camera-ready` to false for the initial submission, which hides the authors, abstract, keywords, and acknowledgements sections. Setting `camera-ready` to true will put each of those in the right place.
 
-```
+```typst no-run
 #import "@preview/ambivalent-amcis:0.1.1": *
 
 #let authors_list = (

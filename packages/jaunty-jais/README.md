@@ -22,7 +22,7 @@ typst init @preview/jaunty-jais:0.2.0
 
 Or set up a document yourself:
 
-```typst
+```typst no-run
 #import "@preview/jaunty-jais:0.2.0": jais, appendix, anon, acknowledgments, note
 
 #show: jais.with(

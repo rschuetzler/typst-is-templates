@@ -65,12 +65,12 @@
   show bibliography: it => {
     set par(leading: 0.65em, spacing: 0.65em)
     // STRC-03: Auto-format heading — centered, bold, uppercase
-    show heading: it_h => align(center, block(
+    show heading: heading-it => align(center, block(
       above: 1.85em,
       below: 1.85em,
       {
         set text(weight: "bold", size: 12pt)
-        upper(it_h.body)
+        upper(heading-it.body)
       }
     ))
     it

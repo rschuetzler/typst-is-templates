@@ -22,3 +22,7 @@ compiler = "0.13.0"
 path = "template"
 entrypoint = "main.typ"
 thumbnail = "thumbnail.png"
+
+# Names starting with "_" are private helpers, not part of the package's API.
+[tool.package-check.lints]
+"src/kebab-case" = { allow.matches = ["_[a-z-]+"] }

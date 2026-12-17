@@ -23,7 +23,7 @@ The preamble or header of your document should be written in the following way, 
 ```typst no-run
 #import "@preview/ambivalent-amcis:0.1.1": *
 
-#let authors_list = (
+#let authors-list = (
   // Authors as ([Author Name], [Affiliation], "email@address.com"),
   ([Ryan Schuetzler], [Brigham Young University], "ryan.schuetzler@byu.edu"),
   ([Alice T. Academic], [Other University], "alice@other.edu"),
@@ -38,7 +38,7 @@ The preamble or header of your document should be written in the following way, 
   keywords: ([guides], [instructions], [length], [conference publications]),
   acknowledgements: [Please do #underline[_not_] add acknowledgements to your original submission because it may identify authors. Add any acknowledgements to the revised, camera-ready version of your paper.
   ], // hidden for initial submission
-  authors: authors_list,
+  authors: authors-list,
   bib: bibliography("./references.bib", style: "new-apa.csl", title: none),
   camera-ready: false, // true for camera-ready, false for initial submission
 )

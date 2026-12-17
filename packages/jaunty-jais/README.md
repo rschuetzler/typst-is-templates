@@ -17,13 +17,13 @@ Information Systems. Check the current guidelines before you submit.
 Start a project from the template:
 
 ```sh
-typst init @preview/jaunty-jais:0.2.1
+typst init @preview/jaunty-jais:0.2.2
 ```
 
 Or set up a document yourself:
 
 ```typst no-run
-#import "@preview/jaunty-jais:0.2.1": jais, appendix, anon, acknowledgments, note
+#import "@preview/jaunty-jais:0.2.2": jais, appendix, anon, acknowledgments, note
 
 #show: jais.with(
   title: [Your Manuscript Title],
@@ -150,6 +150,9 @@ is applied automatically, so call `#bibliography(...)` without a `style:`
 argument. Use `#cite(<key>, form: "prose")` for narrative citations such as
 "Creswell and Creswell (2017)": as JAIS asks, narrative citations join authors
 with "and" and parenthetical ones with "&".
+
+The reference list is single-spaced with 6 pt between entries, as in the
+style guide's own list, so a long list doesn't eat into the page limit.
 
 JAIS departs from APA in a few ways. It doesn't routinely use DOIs, so the
 template leaves them out of the reference list (set `dois: true` to print

@@ -147,10 +147,11 @@
     ))
   }
 
-  // References: APA 7th edition, single-spaced within entries.
+  // References: APA 7th edition, single-spaced, with 6 pt between entries
+  // as in the style guide's own reference list (keeps long lists short).
   set bibliography(style: "apa.csl")
   show bibliography: it => {
-    set par(leading: _single, spacing: _double, first-line-indent: 0pt)
+    set par(leading: _single, spacing: _single + 6pt, first-line-indent: 0pt)
     // Typst's CSL engine doesn't collapse a title's "?" or "!" with the
     // period that follows it (APA 9.19), and prints "(2024,)" for some
     // entries that have only a year.

@@ -6,6 +6,7 @@
 // (https://aisel.aisnet.org/jais/style_for_authors.pdf, March 2021):
 //   - Times New Roman 12 pt, double-spaced
 //   - numbered headings ("1", "1.1", "1.1.1"), at most three levels
+//   - title 18 pt bold, centered and single-spaced, as in the style guide
 //   - title, headings and captions in the style guide's dark blue
 //   - tables: caption above, 1/4 pt borders between cells, bold header row
 //   - figures: caption below
@@ -204,8 +205,12 @@
   show table: set par(leading: _single, spacing: _single, justify: false, first-line-indent: 0pt)
   show table.cell.where(y: 0): strong
 
-  // Front matter.
-  align(center, text(weight: "bold", fill: _blue, title))
+  // Front matter. The title is set as in the style guide: 18 pt bold blue,
+  // centered, single-spaced.
+  block(width: 100%, below: _double, {
+    set par(justify: false, leading: _single, first-line-indent: 0pt)
+    align(center, text(size: 18pt, weight: "bold", fill: _blue, title))
+  })
 
   if not anonymous and authors.len() > 0 {
     _author-block(authors)

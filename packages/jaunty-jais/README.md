@@ -119,6 +119,8 @@ the label, e.g. `let check = note.with(tag: [AUTHOR CHECK])`.
   levels and wants the main words capitalized. Type the capitalization yourself.
   The title, headings and captions are dark blue (#1F497D), as in the JAIS
   style guide.
+- **The title** is 18 pt bold, centered and single-spaced, like the style
+  guide's own. Capitalize its main words.
 - **Tables** get a caption above the table, 1/4 pt borders between cells and a
   bold header row (mark the first row with `table.header`). Table text is
   10 pt and single-spaced, with the first column left-aligned and the rest

@@ -7,9 +7,10 @@
 #   4. thumbnail exists, is a PNG, longest edge >= 1080 px, <= 3 MiB
 #   5. stage, then compile the template from the local registry
 #   6. `typst init` the template and compile the result ("works as initialized")
-#   7. typst-package-check (Docker), if available; required when CI=true
+#   7. typst-package-check (Docker, latest image), if available; required when CI=true
 #
-# Set SKIP_NETWORK=1 to skip the CSL upstream comparison.
+# Set SKIP_NETWORK=1 to skip the CSL upstream comparison and the
+# package-check image pull.
 source "$(dirname "$0")/lib.sh"
 load_pkg "${1:-}"
 cd "$REPO_ROOT"
@@ -105,6 +106,12 @@ fi
 
 info "[$PKG_NAME] typst-package-check"
 if command -v docker >/dev/null && docker info >/dev/null 2>&1; then
+  # Use the same package-check as Typst Universe's bot: a stale cached image
+  # can pass a package that the current one rejects.
+  if [[ -z "${SKIP_NETWORK:-}" ]]; then
+    docker pull --quiet ghcr.io/typst/package-check >/dev/null \
+      || warn "could not pull ghcr.io/typst/package-check; using the cached image"
+  fi
   # Human-readable report first; then decide from the JSON output. Typst
   # Universe's bot fails a submission on any warning it doesn't see allowed in
   # [tool.package-check.lints], so every "denied" diagnostic fails here too.

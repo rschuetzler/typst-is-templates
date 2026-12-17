@@ -105,15 +105,16 @@ fi
 
 info "[$PKG_NAME] typst-package-check"
 if command -v docker >/dev/null && docker info >/dev/null 2>&1; then
-  # Human-readable report first; then decide from the JSON output, because the
-  # exit status is non-zero for warnings too. Warnings are shown, errors fail.
+  # Human-readable report first; then decide from the JSON output. Typst
+  # Universe's bot fails a submission on any warning it doesn't see allowed in
+  # [tool.package-check.lints], so every "denied" diagnostic fails here too.
   docker run --rm -v "$STAGE_DIR:/data" ghcr.io/typst/package-check check || true
-  n_err="$(docker run --rm -v "$STAGE_DIR:/data" ghcr.io/typst/package-check check --json 2>/dev/null \
-    | grep -c '"kind":"error"' || true)"
-  if [[ "$n_err" == "0" ]]; then
-    ok "package-check (no errors; review any warnings above)"
+  n_denied="$(docker run --rm -v "$STAGE_DIR:/data" ghcr.io/typst/package-check check --json 2>/dev/null \
+    | python3 -c 'import json, sys; print(len(json.load(sys.stdin).get("denied", [])))' || echo "unreadable")"
+  if [[ "$n_denied" == "0" ]]; then
+    ok "package-check (no errors or warnings)"
   else
-    fail "package-check reported $n_err error(s)"
+    fail "package-check reported $n_denied error(s)/warning(s); fix them or allow them in typst.toml [tool.package-check.lints]"
   fi
 elif [[ "${CI:-}" == "true" ]]; then
   fail "docker is required in CI to run typst-package-check"

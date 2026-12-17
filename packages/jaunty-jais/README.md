@@ -17,13 +17,13 @@ Information Systems. Check the current guidelines before you submit.
 Start a project from the template:
 
 ```sh
-typst init @preview/jaunty-jais:0.2.0
+typst init @preview/jaunty-jais:0.2.1
 ```
 
 Or set up a document yourself:
 
 ```typst no-run
-#import "@preview/jaunty-jais:0.2.0": jais, appendix, anon, acknowledgments, note
+#import "@preview/jaunty-jais:0.2.1": jais, appendix, anon, acknowledgments, note
 
 #show: jais.with(
   title: [Your Manuscript Title],

@@ -14,7 +14,7 @@ Import the template from Typst Universe:
 
 Set up the document with your manuscript metadata:
 
-```typst
+```typst no-run
 #show: misq.with(
   title: [Your Manuscript Title],
   abstract: [
@@ -51,7 +51,7 @@ The `misq()` function accepts the following parameters:
 
 Add your references with a standard Typst bibliography call placed after the body:
 
-```typst
+```typst no-run
 #bibliography("references.bib", title: "References")
 ```
 

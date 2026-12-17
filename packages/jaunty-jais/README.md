@@ -172,12 +172,24 @@ Change those entries to `@inbook`; with an `editor` field they print the
 correct APA form, "In M. P. Zanna (Ed.), _Book title_ (Vol. 40, pp. 193-236).
 Publisher."
 
-## Fonts on typst.app
+## Fonts
 
-Times New Roman isn't available in the Typst web app. Upload the font files
-(`times.ttf`, `timesbd.ttf`, `timesi.ttf`, `timesbi.ttf` from a Windows or
-macOS machine) to your project, and Typst will find them. Locally, Windows and
-macOS have the font already.
+The template needs Times New Roman. Without it, Typst warns "unknown font
+family" and sets the document in its default typeface instead.
+
+- **Windows and macOS** have the font already.
+- **typst.app** doesn't have it. Upload the font files (`times.ttf`,
+  `timesbd.ttf`, `timesi.ttf`, `timesbi.ttf` from a Windows or macOS machine)
+  to your project, and Typst will find them.
+- **Elsewhere** (Linux, or to keep the fonts with the project), put the files
+  in a folder such as `fonts/` and point Typst at it. The command line doesn't
+  look in project folders by itself:
+
+  ```sh
+  typst compile --font-path fonts main.typ
+  ```
+
+  or set `TYPST_FONT_PATHS=fonts` in your environment.
 
 ## Other JAIS requirements
 

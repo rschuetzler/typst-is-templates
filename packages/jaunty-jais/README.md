@@ -117,6 +117,8 @@ the label, e.g. `let check = note.with(tag: [AUTHOR CHECK])`.
 
 - **Headings** are numbered 1, 1.1, 1.1.1 and bold. JAIS allows at most three
   levels and wants the main words capitalized. Type the capitalization yourself.
+  The title, headings and captions are dark blue (#1F497D), as in the JAIS
+  style guide.
 - **Tables** get a caption above the table, 1/4 pt borders between cells and a
   bold header row (mark the first row with `table.header`). Table text is
   10 pt and single-spaced, with the first column left-aligned and the rest

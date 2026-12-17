@@ -6,6 +6,7 @@
 // (https://aisel.aisnet.org/jais/style_for_authors.pdf, March 2021):
 //   - Times New Roman 12 pt, double-spaced
 //   - numbered headings ("1", "1.1", "1.1.1"), at most three levels
+//   - title, headings and captions in the style guide's dark blue
 //   - tables: caption above, 1/4 pt borders between cells, bold header row
 //   - figures: caption below
 //   - footnotes (no endnotes), left-justified, no space between them
@@ -23,6 +24,10 @@
 #let _fonts = "Times New Roman"
 
 // Double spacing. Calibrated against Word/LaTeX double-spaced 12pt output.
+// The dark blue of the style guide's title, headings and captions (Word's
+// "Text 2" theme color).
+#let _blue = rgb("#1f497d")
+
 #let _double = 1.85em
 #let _single = 0.65em
 
@@ -120,9 +125,9 @@
   // JAIS uses no en dashes (Style Guide §5.4): ranges take a hyphen.
   show "–": "-"
 
-  // Headings: numbered 1 / 1.1 / 1.1.1, bold, 12pt, left-aligned.
+  // Headings: numbered 1 / 1.1 / 1.1.1, bold, blue, 12pt, left-aligned.
   set heading(numbering: "1.1")
-  show heading: set text(size: 12pt, weight: "bold")
+  show heading: set text(size: 12pt, weight: "bold", fill: _blue)
   show heading: set block(above: _double, below: _double)
   show heading: it => {
     if it.numbering == none { return it }
@@ -162,12 +167,12 @@
     }))
   }
 
-  // Figures and tables: single-spaced, bold "Table 1." labels, centered
-  // captions. Table captions go above the table, figure captions below.
+  // Figures and tables: single-spaced, centered captions in bold blue
+  // ("Table 1. Title"). Table captions go above the table, figure captions below.
   show figure: set block(above: _double, below: _double)
   show figure: set par(leading: _single, spacing: _single, first-line-indent: 0pt, justify: false)
   set figure.caption(separator: [. ])
-  show figure.caption: it => context [
+  show figure.caption: it => context text(fill: _blue)[
     *#it.supplement #it.counter.display(it.numbering)#it.separator#it.body*
   ]
   show figure.where(kind: table): set figure.caption(position: top)
@@ -185,14 +190,14 @@
   show table.cell.where(y: 0): strong
 
   // Front matter.
-  align(center, text(weight: "bold", title))
+  align(center, text(weight: "bold", fill: _blue, title))
 
   if not anonymous and authors.len() > 0 {
     _author-block(authors)
   }
 
   if abstract != none {
-    align(center, text(weight: "bold")[Abstract])
+    align(center, text(weight: "bold", fill: _blue)[Abstract])
     block(width: 100%, {
       set par(first-line-indent: 0pt)
       abstract

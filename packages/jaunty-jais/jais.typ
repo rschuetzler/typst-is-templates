@@ -5,7 +5,8 @@
 // (https://aisel.aisnet.org/jais/authorinfo.html) and the JAIS Style Guide
 // (https://aisel.aisnet.org/jais/style_for_authors.pdf, March 2021):
 //   - Times New Roman 12 pt, double-spaced
-//   - numbered headings ("1", "1.1", "1.1.1"), at most three levels
+//   - numbered headings ("1", "1.1", "1.1.1"), at most three levels, 14/12/11
+//     pt as in the style guide
 //   - title 18 pt bold, centered and single-spaced, as in the style guide
 //   - title, headings and captions in the style guide's dark blue
 //   - tables: caption above, 1/4 pt borders between cells, bold header row
@@ -126,17 +127,24 @@
   // JAIS uses no en dashes (Style Guide §5.4): ranges take a hyphen.
   show "–": "-"
 
-  // Headings: numbered 1 / 1.1 / 1.1.1, bold, blue, 12pt, left-aligned.
+  // Headings: numbered 1 / 1.1 / 1.1.1, bold, blue, left-aligned and
+  // single-spaced. As in the style guide, levels 1-3 are 14, 12 and 11 pt,
+  // and their text starts 0.3, 0.4 and 0.5 in from the margin, with a
+  // wrapped line aligned under the text.
   set heading(numbering: "1.1")
-  show heading: set text(size: 12pt, weight: "bold", fill: _blue)
+  show heading: set text(size: 11pt, weight: "bold", fill: _blue)
+  show heading.where(level: 1): set text(size: 14pt)
+  show heading.where(level: 2): set text(size: 12pt)
   show heading: set block(above: _double, below: _double)
+  show heading: set par(leading: _single, justify: false, first-line-indent: 0pt)
   show heading: it => {
     if it.numbering == none { return it }
-    block({
-      counter(heading).display(it.numbering)
-      h(0.75em)
-      it.body
-    })
+    let indent = (0.3in, 0.4in, 0.5in).at(calc.min(it.level, 3) - 1)
+    block(grid(
+      columns: (indent, 1fr),
+      counter(heading).display(it.numbering),
+      it.body,
+    ))
   }
 
   // References: APA 7th edition, single-spaced within entries.

@@ -83,9 +83,10 @@
 ///   use them.
 /// - abstract (content, none): Abstract.
 /// - keywords (array): Keywords.
-/// - paragraph-style (str): "indent" (0.25 in first-line indent, no extra
-///   space between paragraphs) or "block" (no indent, space between
-///   paragraphs, as in the JAIS style guide's own layout).
+/// - paragraph-style (str): "indent" (first-line indent, no extra space
+///   between paragraphs) or "block" (no indent, space between paragraphs,
+///   as in the JAIS style guide's own layout).
+/// - indent (length): First-line indent of the "indent" style.
 #let jais(
   title: [Untitled],
   authors: (),
@@ -95,6 +96,7 @@
   abstract: none,
   keywords: (),
   paragraph-style: "indent",
+  indent: 0.25in,
   body,
 ) = {
   let anonymous = _resolve-anonymous(anonymous)
@@ -116,7 +118,7 @@
     justify: true,
     leading: _double,
     spacing: if paragraph-style == "block" { 2.5em } else { _double },
-    first-line-indent: (amount: if paragraph-style == "indent" { 0.25in } else { 0pt }, all: true),
+    first-line-indent: (amount: if paragraph-style == "indent" { indent } else { 0pt }, all: true),
   )
 
   // JAIS uses no en dashes (Style Guide §5.4): ranges take a hyphen.

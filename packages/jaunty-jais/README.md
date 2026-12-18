@@ -17,13 +17,13 @@ Information Systems. Check the current guidelines before you submit.
 Start a project from the template:
 
 ```sh
-typst init @preview/jaunty-jais:0.2.2
+typst init @preview/jaunty-jais:0.2.3
 ```
 
 Or set up a document yourself:
 
 ```typst no-run
-#import "@preview/jaunty-jais:0.2.2": jais, appendix, anon, acknowledgments, note
+#import "@preview/jaunty-jais:0.2.3": jais, appendix, anon, acknowledgments, note
 
 #show: jais.with(
   title: [Your Manuscript Title],
@@ -115,13 +115,10 @@ the label, e.g. `let check = note.with(tag: [AUTHOR CHECK])`.
 
 ## Formatting
 
-- **Headings** are numbered 1, 1.1, 1.1.1 and bold. JAIS allows at most three
-  levels and wants the main words capitalized. Type the capitalization yourself.
-  As in the JAIS style guide, they are 14, 12 and 11 pt by level, with the
-  text starting 0.3, 0.4 and 0.5 in from the margin. The title, headings and
-  captions are dark blue (#1F497D).
-- **The title** is 18 pt bold, centered and single-spaced, like the style
-  guide's own. Capitalize its main words.
+- **Headings** are numbered 1, 1.1, 1.1.1, 12 pt bold and black at every
+  level. JAIS allows at most three levels and wants the main words
+  capitalized. Type the capitalization yourself.
+- **The title** is 12 pt bold and centered. Capitalize its main words.
 - **Tables** get a caption above the table, 1/4 pt borders between cells and a
   bold header row (mark the first row with `table.header`). Table text is
   10 pt and single-spaced, with the first column left-aligned and the rest
@@ -151,8 +148,8 @@ argument. Use `#cite(<key>, form: "prose")` for narrative citations such as
 "Creswell and Creswell (2017)": as JAIS asks, narrative citations join authors
 with "and" and parenthetical ones with "&".
 
-The reference list is single-spaced with 6 pt between entries, as in the
-style guide's own list, so a long list doesn't eat into the page limit.
+The reference list is single-spaced with a hanging indent and no extra space
+between entries, so a long list doesn't eat into the page limit.
 
 JAIS departs from APA in a few ways. It doesn't routinely use DOIs, so the
 template leaves them out of the reference list (set `dois: true` to print

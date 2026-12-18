@@ -209,7 +209,7 @@
   }
 
   if abstract != none {
-    align(center, text(weight: "bold")[Abstract])
+    block(width: 100%, text(weight: "bold")[Abstract])
     block(width: 100%, {
       set par(first-line-indent: 0pt)
       abstract

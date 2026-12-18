@@ -61,7 +61,7 @@ Data came from #anon[Some University]'s registrar.
 | `dois` | bool | `false` | Print DOIs in the reference list. JAIS doesn't routinely use them |
 | `abstract` | content or `none` | `none` | Abstract |
 | `keywords` | array of strings | `()` | Keywords |
-| `paragraph-style` | string | `"indent"` | `"indent"` for a 0.5 in first-line indent with no extra space between paragraphs, or `"block"` for unindented paragraphs with space between them (as in the JAIS style guide's own layout) |
+| `paragraph-style` | string | `"indent"` | `"indent"` for a 0.25 in first-line indent with no extra space between paragraphs, or `"block"` for unindented paragraphs with space between them (as in the JAIS style guide's own layout) |
 
 ### Anonymous and named builds
 

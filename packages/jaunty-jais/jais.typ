@@ -16,7 +16,7 @@
 //   - double-blind review: anonymous by default, author names only in the
 //     named build
 // Anything the guidelines leave open follows common manuscript practice:
-// US Letter, 1-inch margins, justified paragraphs with a 0.5 in first-line
+// US Letter, 1-inch margins, justified paragraphs with a 0.25 in first-line
 // indent and no extra space between them.
 
 // Times New Roman, which Windows and macOS include. (A fallback list would
@@ -83,7 +83,7 @@
 ///   use them.
 /// - abstract (content, none): Abstract.
 /// - keywords (array): Keywords.
-/// - paragraph-style (str): "indent" (0.5 in first-line indent, no extra
+/// - paragraph-style (str): "indent" (0.25 in first-line indent, no extra
 ///   space between paragraphs) or "block" (no indent, space between
 ///   paragraphs, as in the JAIS style guide's own layout).
 #let jais(
@@ -116,7 +116,7 @@
     justify: true,
     leading: _double,
     spacing: if paragraph-style == "block" { 2.5em } else { _double },
-    first-line-indent: (amount: if paragraph-style == "indent" { 0.5in } else { 0pt }, all: true),
+    first-line-indent: (amount: if paragraph-style == "indent" { 0.25in } else { 0pt }, all: true),
   )
 
   // JAIS uses no en dashes (Style Guide §5.4): ranges take a hyphen.

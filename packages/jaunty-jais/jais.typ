@@ -15,9 +15,9 @@
 //   - APA 7th edition references, without DOIs (§6)
 //   - double-blind review: anonymous by default, author names only in the
 //     named build
-// Anything the guidelines leave open (page size, margins, paragraph style)
-// follows the style guide's own layout: US Letter, 1-inch margins, justified
-// block paragraphs.
+// Anything the guidelines leave open follows common manuscript practice:
+// US Letter, 1-inch margins, justified paragraphs with a 0.5 in first-line
+// indent and no extra space between them.
 
 // Times New Roman, which Windows and macOS include. (A fallback list would
 // make Typst warn about every family that is not installed.)
@@ -83,8 +83,9 @@
 ///   use them.
 /// - abstract (content, none): Abstract.
 /// - keywords (array): Keywords.
-/// - paragraph-style (str): "block" (no indent, space between paragraphs, as
-///   in JAIS's style guide) or "indent" (first-line indent).
+/// - paragraph-style (str): "indent" (0.5 in first-line indent, no extra
+///   space between paragraphs) or "block" (no indent, space between
+///   paragraphs, as in the JAIS style guide's own layout).
 #let jais(
   title: [Untitled],
   authors: (),
@@ -93,7 +94,7 @@
   dois: false,
   abstract: none,
   keywords: (),
-  paragraph-style: "block",
+  paragraph-style: "indent",
   body,
 ) = {
   let anonymous = _resolve-anonymous(anonymous)

@@ -15,9 +15,9 @@
 //   - APA 7th edition references, without DOIs (§6)
 //   - double-blind review: anonymous by default, author names only in the
 //     named build
-// Anything the guidelines leave open (page size, margins, paragraph style)
-// follows the style guide's own layout: US Letter, 1-inch margins, justified
-// block paragraphs.
+// Anything the guidelines leave open follows common manuscript practice:
+// US Letter, 1-inch margins, justified paragraphs with a 0.25 in first-line
+// indent and no extra space between them.
 
 // Times New Roman, which Windows and macOS include. (A fallback list would
 // make Typst warn about every family that is not installed.)
@@ -83,8 +83,10 @@
 ///   use them.
 /// - abstract (content, none): Abstract.
 /// - keywords (array): Keywords.
-/// - paragraph-style (str): "block" (no indent, space between paragraphs, as
-///   in JAIS's style guide) or "indent" (first-line indent).
+/// - paragraph-style (str): "indent" (first-line indent, no extra space
+///   between paragraphs) or "block" (no indent, space between paragraphs,
+///   as in the JAIS style guide's own layout).
+/// - indent (length): First-line indent of the "indent" style.
 #let jais(
   title: [Untitled],
   authors: (),
@@ -93,7 +95,8 @@
   dois: false,
   abstract: none,
   keywords: (),
-  paragraph-style: "block",
+  paragraph-style: "indent",
+  indent: 0.25in,
   body,
 ) = {
   let anonymous = _resolve-anonymous(anonymous)
@@ -115,7 +118,7 @@
     justify: true,
     leading: _double,
     spacing: if paragraph-style == "block" { 2.5em } else { _double },
-    first-line-indent: (amount: if paragraph-style == "indent" { 0.5in } else { 0pt }, all: true),
+    first-line-indent: (amount: if paragraph-style == "indent" { indent } else { 0pt }, all: true),
   )
 
   // JAIS uses no en dashes (Style Guide §5.4): ranges take a hyphen.

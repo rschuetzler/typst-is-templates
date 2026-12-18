@@ -1,6 +1,6 @@
 [package]
 name = "jaunty-jais"
-version = "0.2.3"
+version = "0.2.4"
 entrypoint = "jais.typ"
 authors = ["Ryan Schuetzler <@rschuetzler>"]
 license = "MIT AND MIT-0"

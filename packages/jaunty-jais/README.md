@@ -17,13 +17,13 @@ Information Systems. Check the current guidelines before you submit.
 Start a project from the template:
 
 ```sh
-typst init @preview/jaunty-jais:0.2.3
+typst init @preview/jaunty-jais:0.2.4
 ```
 
 Or set up a document yourself:
 
 ```typst no-run
-#import "@preview/jaunty-jais:0.2.3": jais, appendix, anon, acknowledgments, note
+#import "@preview/jaunty-jais:0.2.4": jais, appendix, anon, acknowledgments, note
 
 #show: jais.with(
   title: [Your Manuscript Title],
@@ -61,7 +61,8 @@ Data came from #anon[Some University]'s registrar.
 | `dois` | bool | `false` | Print DOIs in the reference list. JAIS doesn't routinely use them |
 | `abstract` | content or `none` | `none` | Abstract |
 | `keywords` | array of strings | `()` | Keywords |
-| `paragraph-style` | string | `"block"` | `"block"` for unindented paragraphs with space between them (as in the JAIS style guide), or `"indent"` for first-line indents |
+| `paragraph-style` | string | `"indent"` | `"indent"` for a first-line indent with no extra space between paragraphs, or `"block"` for unindented paragraphs with space between them (as in the JAIS style guide's own layout) |
+| `indent` | length | `0.25in` | First-line indent of the `"indent"` style, e.g. `0.5in` |
 
 ### Anonymous and named builds
 

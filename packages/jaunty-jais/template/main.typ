@@ -11,7 +11,7 @@
 // ScholarOne) must state the paper category and the word count, including
 // references and appendices.
 
-#import "@preview/jaunty-jais:0.2.3": jais, appendix, anon, acknowledgments, note
+#import "@preview/jaunty-jais:0.2.4": jais, appendix, anon, acknowledgments, note
 
 #show: jais.with(
   authors: (
